@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAZY Image Compressor — shrink photos in your browser</title>
+<meta name="description" content="Compress and resize JPG, PNG and WebP images in your browser. No upload, no sign-up — your photos stay on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a1714'/%3E%3Ccircle cx='72' cy='28' r='12' fill='%23e63b1f'/%3E%3Cpath d='M8 88 L38 48 L58 70 L72 56 L92 88 Z' fill='%23f7f2e9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">RAZY<span class="dot">.</span></span>
+  <span class="tag">Image Compressor</span>
+</header>
+
+<main class="wrap">
+  <h1>Big photo?<br><em>Make it light.</em></h1>
+  <p class="lede">Compress and resize images for websites, WhatsApp and forms — right in your browser. Nothing is uploaded, so your photos stay private.</p>
+
+  <section class="card">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an image">
+      <p class="drop-title">Drop an image here</p>
+      <p class="drop-sub">or click to choose · JPG, PNG, WebP</p>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+
+    <div id="controls" class="hidden">
+      <div class="row">
+        <label class="inline grow">Quality <span id="quality-value">80%</span>
+          <input id="quality" type="range" min="10" max="100" value="80">
+        </label>
+        <label class="inline">Max width/height
+          <select id="max-side">
+            <option value="0">Original size</option>
+            <option value="1920" selected>1920 px</option>
+            <option value="1280">1280 px</option>
+            <option value="800">800 px</option>
+          </select>
+        </label>
+        <label class="inline">Format
+          <select id="format">
+            <option value="image/jpeg" selected>JPG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </label>
+      </div>
+      <button id="compress" class="primary">Compress image</button>
+    </div>
+
+    <div id="result" class="result hidden">
+      <div class="compare">
+        <figure>
+          <img id="before-img" alt="Original image preview">
+          <figcaption>Before · <span id="before-meta"></span></figcaption>
+        </figure>
+        <figure>
+          <img id="after-img" alt="Compressed image preview">
+          <figcaption>After · <span id="after-meta"></span></figcaption>
+        </figure>
+      </div>
+      <p id="savings" class="savings"></p>
+      <a id="download" class="primary button-link" href="#" download>Download compressed image</a>
+    </div>
+  </section>
+
+  <section class="notes">
+    <article><h2>Faster websites</h2><p>Heavy photos are the number one reason small-business websites load slowly. Resize to 1920 px and JPG quality 80 for a good balance.</p></article>
+    <article><h2>Private by design</h2><p>Compression happens on your device with the Canvas API. No server ever sees your image.</p></article>
+    <article><h2>Which format?</h2><p>JPG for photos, WebP for the smallest size on modern browsers, PNG when you need transparency.</p></article>
+  </section>
+</main>
+
+<footer>Built by Rishi Singh · RAZY — websites, apps &amp; UI/UX · <a href="https://www.razy.dpdns.org">www.razy.dpdns.org</a></footer>
+
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
